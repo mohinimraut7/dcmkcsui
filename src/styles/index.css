@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/playfair-display/wght.css';
+@import '@fontsource-variable/playfair-display/wght-italic.css';
+@import '@fontsource-variable/noto-sans-devanagari/wght.css';
+@import '@fontsource-variable/noto-serif-devanagari/wght.css';
+
+@theme {
+  --color-navy: #082b50;
+  --color-deep: #0b2d52;
+  --color-gold: #d4a437;
+  --color-gold-soft: #f8e3b0;
+  --color-amber-ink: #a65a0a;
+  --color-cream: #f9f6ef;
+  --color-line: #e6eaf2;
+  --color-ink: #172b45;
+  --color-muted: #55657a;
+  --font-sans: 'Inter Variable', 'Noto Sans Devanagari Variable', system-ui, sans-serif;
+  --font-serif: 'Playfair Display Variable', 'Noto Serif Devanagari Variable', Georgia, serif;
+  --shadow-card: 0 1px 2px rgb(23 43 69 / 0.05), 0 6px 18px rgb(23 43 69 / 0.05);
+}
+
+@layer base {
+  body { @apply bg-cream font-sans text-[15px] text-ink antialiased; }
+  button, select, [role='button'] { @apply cursor-pointer; }
+  button:disabled { @apply cursor-not-allowed opacity-55; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-gold; }
+  /* Devanagari letters need more line height. */
+  :lang(mr) { line-height: 1.6; }
+}
+
+/* Devanagari has no true italic. Kept outside the layers, so it wins over the italic utility. */
+:lang(mr) .italic { font-style: normal; }
+
+@layer components {
+  .field { @apply w-full rounded-lg border border-[#cfd8e6] bg-white px-3 py-2.5 text-[15px] text-ink placeholder:text-[#7a889b] focus:border-gold focus:outline-none focus:ring-2 focus:ring-gold/30; }
+}
+
+/* On phones each table row becomes a small card with its own labels. */
+@media (max-width: 767px) {
+  .stack-table thead { display: none; }
+  .stack-table tr { display: block; padding: 0.75rem 1rem; }
+  .stack-table td { display: flex; justify-content: space-between; gap: 1rem; padding: 0.3rem 0; text-align: right; }
+  .stack-table td::before { content: attr(data-label); flex: none; max-width: 40%; text-align: left; font-size: 0.8125rem; color: var(--color-muted); }
+  .stack-table td:first-child { display: block; text-align: left; }
+  .stack-table td:first-child::before { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
