@@ -4,8 +4,8 @@ import Result from '../../components/ui/Result';
 import CommitteeHeader from './CommitteeHeader';
 import CommitteeMeetings from './CommitteeMeetings';
 import CommitteeTasks from './CommitteeTasks';
-import Members from './Members';
-
+// import Members from './Members';
+import Members from './Members.jsx';
 export default function CommitteePage() {
   const { id } = useParams();
   const query = api.useCommitteeQuery(id);
